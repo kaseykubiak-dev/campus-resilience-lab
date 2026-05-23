@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 540" width="680" height="540">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Chakra+Petch:wght@600;700&amp;family=Saira:wght@300;400;500&amp;display=swap');
+      .title { font-family: 'Chakra Petch', monospace; font-weight: 700; font-size: 11px; fill: #eef6ff; letter-spacing: 0.08em; }
+      .node-label { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 10px; fill: #eef6ff; letter-spacing: 0.06em; }
+      .node-sub { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 7.5px; fill: #6699cc; letter-spacing: 0.04em; }
+      .port-label { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 6px; fill: #4477aa; }
+      .subnet-label { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 6.5px; fill: #ffaa00; }
+      .zone-label { font-family: 'Chakra Petch', monospace; font-weight: 600; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; }
+      .po-label { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 6.5px; fill: #00ffcc; }
+      .legend-label { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 7px; fill: #6699cc; }
+      .legend-value { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 7px; fill: #eef6ff; }
+      .pc-label { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 8px; fill: #eef6ff; }
+      .pc-sub { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 6.5px; fill: #4477aa; }
+      .vlan-label { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 6px; fill: #ffaa00; }
+    </style>
+    <!-- Area zone gradient fills -->
+    <linearGradient id="area0-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0044dd" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0044dd" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="area1-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00ffcc" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#00ffcc" stop-opacity="0.02"/>
+    </linearGradient>
+    <!-- Node glow filter -->
+    <filter id="node-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Teal glow for accents -->
+    <filter id="teal-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="680" height="540" fill="#040a14" rx="4"/>
+
+  <!-- Title bar -->
+  <text x="340" y="24" text-anchor="middle" class="title" fill="#00ffcc" style="font-size:12px; letter-spacing:0.14em;">CAMPUS RESILIENCE LAB</text>
+  <line x1="140" y1="32" x2="540" y2="32" stroke="url(#teal-divider)" stroke-width="1" opacity="0.5"/>
+  <linearGradient id="teal-divider" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="20%" stop-color="#00ffcc"/>
+    <stop offset="80%" stop-color="#0044dd"/>
+    <stop offset="100%" stop-color="transparent"/>
+  </linearGradient>
+
+  <!-- ==================== AREA ZONES ==================== -->
+
+  <!-- Area 1 zone (drawn first so Area 0 overlaps on top) -->
+  <rect x="40" y="195" width="600" height="310" rx="8" fill="url(#area1-fill)" stroke="#00ffcc" stroke-width="1" stroke-opacity="0.25" stroke-dasharray="4 2"/>
+  <text x="55" y="211" class="zone-label" fill="#00ffcc" opacity="0.6">AREA 1</text>
+
+  <!-- Area 0 zone (overlaps down through distribution layer) -->
+  <rect x="130" y="60" width="420" height="210" rx="8" fill="url(#area0-fill)" stroke="#0044dd" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="4 2"/>
+  <text x="145" y="76" class="zone-label" fill="#4da6ff" opacity="0.7">AREA 0</text>
+
+  <!-- ==================== NAT CLOUD ==================== -->
+  <ellipse cx="340" cy="52" rx="30" ry="11" fill="none" stroke="#4477aa" stroke-width="0.8" stroke-opacity="0.4"/>
+  <text x="340" y="55" text-anchor="middle" class="port-label" fill="#4477aa">NAT / Internet</text>
+  <line x1="340" y1="63" x2="340" y2="82" stroke="#4477aa" stroke-width="0.8" stroke-opacity="0.4"/>
+  <text x="346" y="74" class="port-label">Fa0/0</text>
+
+  <!-- ==================== CORE LAYER ==================== -->
+
+  <!-- CORE-1 node -->
+  <rect x="290" y="82" width="100" height="44" rx="4" fill="#030812" stroke="#4da6ff" stroke-width="1.2"/>
+  <rect x="290" y="82" width="100" height="14" rx="4" fill="rgba(77,166,255,0.08)"/>
+  <rect x="290" y="93" width="100" height="1" fill="rgba(77,166,255,0.2)"/>
+  <text x="340" y="92" text-anchor="middle" class="node-label" fill="#4da6ff">CORE-1</text>
+  <text x="340" y="107" text-anchor="middle" class="node-sub">c3725 / Dynamips</text>
+  <text x="340" y="118" text-anchor="middle" class="node-sub">Router-ID 1.1.1.1</text>
+
+  <!-- ==================== CORE-TO-DISTRIBUTION LINKS ==================== -->
+
+  <!-- CORE-1 to DSW-1 -->
+  <line x1="305" y1="126" x2="220" y2="210" stroke="#4da6ff" stroke-width="1.2" stroke-opacity="0.6"/>
+  <text x="252" y="162" class="port-label">Fa0/1</text>
+  <text x="218" y="205" class="port-label">Gi0/0</text>
+  <text x="238" y="178" class="subnet-label">10.1.0.0/30</text>
+
+  <!-- CORE-1 to DSW-2 -->
+  <line x1="375" y1="126" x2="460" y2="210" stroke="#4da6ff" stroke-width="1.2" stroke-opacity="0.6"/>
+  <text x="428" y="162" class="port-label">Fa1/0</text>
+  <text x="455" y="205" class="port-label">Gi0/0</text>
+  <text x="420" y="178" class="subnet-label">10.1.0.4/30</text>
+
+  <!-- ==================== DISTRIBUTION LAYER ==================== -->
+
+  <!-- DSW-1 node -->
+  <rect x="150" y="210" width="120" height="50" rx="4" fill="#030812" stroke="#00ffcc" stroke-width="1.2"/>
+  <rect x="150" y="210" width="120" height="14" rx="4" fill="rgba(0,255,204,0.06)"/>
+  <rect x="150" y="222" width="120" height="1" fill="rgba(0,255,204,0.2)"/>
+  <text x="210" y="221" text-anchor="middle" class="node-label" fill="#00ffcc">DSW-1</text>
+  <text x="210" y="236" text-anchor="middle" class="node-sub">IOSvL2 / ABR</text>
+  <text x="210" y="248" text-anchor="middle" class="node-sub">HSRP Active: V10, V30, V50</text>
+
+  <!-- DSW-2 node -->
+  <rect x="410" y="210" width="120" height="50" rx="4" fill="#030812" stroke="#00ffcc" stroke-width="1.2"/>
+  <rect x="410" y="210" width="120" height="14" rx="4" fill="rgba(0,255,204,0.06)"/>
+  <rect x="410" y="222" width="120" height="1" fill="rgba(0,255,204,0.2)"/>
+  <text x="470" y="221" text-anchor="middle" class="node-label" fill="#00ffcc">DSW-2</text>
+  <text x="470" y="236" text-anchor="middle" class="node-sub">IOSvL2 / ABR</text>
+  <text x="470" y="248" text-anchor="middle" class="node-sub">HSRP Active: V20, V40</text>
+
+  <!-- ==================== ETHERCHANNEL LINKS ==================== -->
+
+  <!-- Po1: ASW-1 to DSW-1 (dual lines for EtherChannel) -->
+  <line x1="128" y1="355" x2="180" y2="260" stroke="#00ffcc" stroke-width="1" stroke-opacity="0.45"/>
+  <line x1="135" y1="355" x2="187" y2="260" stroke="#00ffcc" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="140" y="305" class="po-label">Po1</text>
+
+  <!-- Po2: ASW-2 to DSW-1 (dual lines) -->
+  <line x1="330" y1="355" x2="230" y2="260" stroke="#00ffcc" stroke-width="1" stroke-opacity="0.45"/>
+  <line x1="337" y1="355" x2="237" y2="260" stroke="#00ffcc" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="270" y="310" class="po-label">Po2</text>
+
+  <!-- Po3: ASW-2 to DSW-2 (dual lines) -->
+  <line x1="350" y1="355" x2="443" y2="260" stroke="#00ffcc" stroke-width="1" stroke-opacity="0.45"/>
+  <line x1="357" y1="355" x2="450" y2="260" stroke="#00ffcc" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="405" y="310" class="po-label">Po3</text>
+
+  <!-- Po4: ASW-3 to DSW-2 (dual lines) -->
+  <line x1="545" y1="355" x2="493" y2="260" stroke="#00ffcc" stroke-width="1" stroke-opacity="0.45"/>
+  <line x1="552" y1="355" x2="500" y2="260" stroke="#00ffcc" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="535" y="305" class="po-label">Po4</text>
+
+  <!-- Po5: ASW-1 to DSW-2 (cross-link, dashed) -->
+  <line x1="148" y1="355" x2="445" y2="260" stroke="#00ffcc" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="3 2"/>
+  <line x1="155" y1="355" x2="452" y2="260" stroke="#00ffcc" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="3 2"/>
+  <text x="285" y="295" class="po-label" opacity="0.7">Po5</text>
+
+  <!-- Po6: ASW-3 to DSW-1 (cross-link, dashed) -->
+  <line x1="532" y1="355" x2="230" y2="260" stroke="#00ffcc" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="3 2"/>
+  <line x1="525" y1="355" x2="223" y2="260" stroke="#00ffcc" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="3 2"/>
+  <text x="393" y="295" class="po-label" opacity="0.7">Po6</text>
+
+  <!-- ==================== ACCESS LAYER ==================== -->
+
+  <!-- ASW-1 node -->
+  <rect x="75" y="355" width="110" height="44" rx="4" fill="#030812" stroke="#1155ff" stroke-width="1"/>
+  <rect x="75" y="355" width="110" height="14" rx="4" fill="rgba(17,85,255,0.06)"/>
+  <rect x="75" y="367" width="110" height="1" fill="rgba(17,85,255,0.2)"/>
+  <text x="130" y="366" text-anchor="middle" class="node-label" fill="#b0d8ff">ASW-1</text>
+  <text x="130" y="381" text-anchor="middle" class="node-sub">IOSvL2 / Access</text>
+  <text x="130" y="392" text-anchor="middle" class="node-sub">PortFast + BPDU Guard</text>
+
+  <!-- ASW-2 node -->
+  <rect x="285" y="355" width="110" height="44" rx="4" fill="#030812" stroke="#1155ff" stroke-width="1"/>
+  <rect x="285" y="355" width="110" height="14" rx="4" fill="rgba(17,85,255,0.06)"/>
+  <rect x="285" y="367" width="110" height="1" fill="rgba(17,85,255,0.2)"/>
+  <text x="340" y="366" text-anchor="middle" class="node-label" fill="#b0d8ff">ASW-2</text>
+  <text x="340" y="381" text-anchor="middle" class="node-sub">IOSvL2 / Access</text>
+  <text x="340" y="392" text-anchor="middle" class="node-sub">PortFast + BPDU Guard</text>
+
+  <!-- ASW-3 node -->
+  <rect x="495" y="355" width="110" height="44" rx="4" fill="#030812" stroke="#1155ff" stroke-width="1"/>
+  <rect x="495" y="355" width="110" height="14" rx="4" fill="rgba(17,85,255,0.06)"/>
+  <rect x="495" y="367" width="110" height="1" fill="rgba(17,85,255,0.2)"/>
+  <text x="550" y="366" text-anchor="middle" class="node-label" fill="#b0d8ff">ASW-3</text>
+  <text x="550" y="381" text-anchor="middle" class="node-sub">IOSvL2 / Access</text>
+  <text x="550" y="392" text-anchor="middle" class="node-sub">PortFast + BPDU Guard</text>
+
+  <!-- ==================== ENDPOINTS ==================== -->
+
+  <!-- PC1 to ASW-1 -->
+  <line x1="130" y1="399" x2="130" y2="435" stroke="#4477aa" stroke-width="0.8" stroke-opacity="0.4"/>
+  <rect x="100" y="435" width="60" height="32" rx="3" fill="#030812" stroke="#4477aa" stroke-width="0.8" stroke-opacity="0.5"/>
+  <text x="130" y="449" text-anchor="middle" class="pc-label">PC1</text>
+  <text x="130" y="460" text-anchor="middle" class="pc-sub">VPCS</text>
+  <text x="130" y="492" text-anchor="middle" class="vlan-label">VLAN 10 / 10.1.10.10</text>
+
+  <!-- PC2 to ASW-2 -->
+  <line x1="340" y1="399" x2="340" y2="435" stroke="#4477aa" stroke-width="0.8" stroke-opacity="0.4"/>
+  <rect x="310" y="435" width="60" height="32" rx="3" fill="#030812" stroke="#4477aa" stroke-width="0.8" stroke-opacity="0.5"/>
+  <text x="340" y="449" text-anchor="middle" class="pc-label">PC2</text>
+  <text x="340" y="460" text-anchor="middle" class="pc-sub">VPCS</text>
+  <text x="340" y="492" text-anchor="middle" class="vlan-label">VLAN 20 / 10.1.20.10</text>
+
+  <!-- PC3 to ASW-3 -->
+  <line x1="550" y1="399" x2="550" y2="435" stroke="#4477aa" stroke-width="0.8" stroke-opacity="0.4"/>
+  <rect x="520" y="435" width="60" height="32" rx="3" fill="#030812" stroke="#4477aa" stroke-width="0.8" stroke-opacity="0.5"/>
+  <text x="550" y="449" text-anchor="middle" class="pc-label">PC3</text>
+  <text x="550" y="460" text-anchor="middle" class="pc-sub">VPCS</text>
+  <text x="550" y="492" text-anchor="middle" class="vlan-label">VLAN 50 / 10.1.50.10</text>
+
+  <!-- ==================== LEGEND ==================== -->
+
+  <rect x="40" y="515" width="600" height="20" rx="3" fill="rgba(0,255,204,0.03)" stroke="rgba(0,255,204,0.1)" stroke-width="0.5"/>
+
+  <!-- Solid line = EtherChannel -->
+  <line x1="55" y1="525" x2="75" y2="525" stroke="#00ffcc" stroke-width="1" stroke-opacity="0.45"/>
+  <line x1="55" y1="528" x2="75" y2="528" stroke="#00ffcc" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="80" y="529" class="legend-label">EtherChannel (LACP)</text>
+
+  <!-- Dashed = cross-link -->
+  <line x1="195" y1="526" x2="215" y2="526" stroke="#00ffcc" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="3 2"/>
+  <text x="220" y="529" class="legend-label">Cross-Link (Dual-Home)</text>
+
+  <!-- Routed link -->
+  <line x1="345" y1="526" x2="365" y2="526" stroke="#4da6ff" stroke-width="1.2" stroke-opacity="0.6"/>
+  <text x="370" y="529" class="legend-label">Routed /30 (OSPF)</text>
+
+  <!-- Protocol list -->
+  <text x="510" y="529" class="legend-label">Rapid-PVST+ / HSRPv2 / OSPF / LACP</text>
+
+</svg>

@@ -1,0 +1,19 @@
+# GNS3 project files (large, binary, local-only)
+*.gns3project
+*.gns3
+project-files/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Secrets / local notes
+secrets.local.md
+notes.local.md
